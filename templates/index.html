@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Breast Cancer Prediction</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="container">
+    <h2>Breast Cancer Prediction</h2>
+    <p>Enter patient tumor characteristics below:</p>
+    <form method="POST" action="/result">
+
+      <!-- Mean Features -->
+      <h3 class="section">Mean Cell Features</h3>
+      <div class="row">
+        <label>Mean radius</label><input type="number" step="any" name="f1" required>
+        <label>Mean texture</label><input type="number" step="any" name="f2" required>
+        <label>Mean perimeter</label><input type="number" step="any" name="f3" required>
+        <label>Mean area</label><input type="number" step="any" name="f4" required>
+        <label>Mean smoothness</label><input type="number" step="any" name="f5" required>
+        <label>Mean compactness</label><input type="number" step="any" name="f6" required>
+        <label>Mean concavity</label><input type="number" step="any" name="f7" required>
+        <label>Mean concave points</label><input type="number" step="any" name="f8" required>
+        <label>Mean symmetry</label><input type="number" step="any" name="f9" required>
+        <label>Mean fractal dimension</label><input type="number" step="any" name="f10" required>
+      </div>
+
+      <!-- Standard Error -->
+      <h3 class="section">Measurement Errors</h3>
+      <div class="row">
+        <label>Radius error</label><input type="number" step="any" name="f11" required>
+        <label>Texture error</label><input type="number" step="any" name="f12" required>
+        <label>Perimeter error</label><input type="number" step="any" name="f13" required>
+        <label>Area error</label><input type="number" step="any" name="f14" required>
+        <label>Smoothness error</label><input type="number" step="any" name="f15" required>
+        <label>Compactness error</label><input type="number" step="any" name="f16" required>
+        <label>Concavity error</label><input type="number" step="any" name="f17" required>
+        <label>Concave points error</label><input type="number" step="any" name="f18" required>
+        <label>Symmetry error</label><input type="number" step="any" name="f19" required>
+        <label>Fractal dimension error</label><input type="number" step="any" name="f20" required>
+      </div>
+
+      <!-- Worst (Max) Values -->
+      <h3 class="section">Worst-case Cell Features</h3>
+      <div class="row">
+        <label>Worst radius</label><input type="number" step="any" name="f21" required>
+        <label>Worst texture</label><input type="number" step="any" name="f22" required>
+        <label>Worst perimeter</label><input type="number" step="any" name="f23" required>
+        <label>Worst area</label><input type="number" step="any" name="f24" required>
+        <label>Worst smoothness</label><input type="number" step="any" name="f25" required>
+        <label>Worst compactness</label><input type="number" step="any" name="f26" required>
+        <label>Worst concavity</label><input type="number" step="any" name="f27" required>
+        <label>Worst concave points</label><input type="number" step="any" name="f28" required>
+        <label>Worst symmetry</label><input type="number" step="any" name="f29" required>
+        <label>Worst fractal dimension</label><input type="number" step="any" name="f30" required>
+      </div>
+
+      <button type="submit" class="btn">Predict</button>
+    </form>
+
+    {% if prediction %}
+        <h3 class="result">Result: {{prediction}}</h3>
+    {% endif %}
+
+</div>
+</body>
+</html>
